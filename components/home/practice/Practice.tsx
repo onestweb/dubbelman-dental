@@ -21,6 +21,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import Button from "@/components/buttons/Button";
+import ScrollWords from "@/components/fx/ScrollWords";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
@@ -64,9 +65,7 @@ export default function Practice() {
         </div>
         <div data-cols className="mt-14 grid gap-8 md:grid-cols-2 lg:w-2/3">
           {COLS.map((c) => (
-            <p data-up key={c.slice(0, 16)} className="text-[18px] leading-[1.65]">
-              {c}
-            </p>
+<ScrollWords key={c.slice(0, 16)} text={c} className="text-[19px] leading-[1.65]" />
           ))}
         </div>
         <div data-up className="mt-10">

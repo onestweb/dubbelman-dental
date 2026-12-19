@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import BookingBand from "@/components/home/booking/BookingBand";
 import CircleHero from "@/components/inner/CircleHero";
 import Introductions from "@/components/practice/Introductions";
-import PhotoEssay from "@/components/practice/PhotoEssay";
+import VisitBook from "@/components/practice/VisitBook";
 
 export const metadata: Metadata = {
   title: "The practice",
@@ -21,7 +21,7 @@ export default function PracticePage() {
         photo={{ src: "/photos/two-at-chair.jpg", alt: "A dentist and assistant at the chair with a patient", pos: "50% 40%" }}
       />
       <Introductions />
-      <PhotoEssay />
+      <VisitBook />
       <BookingBand />
     </>
   );

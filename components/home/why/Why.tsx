@@ -48,7 +48,7 @@ export default function Why() {
   });
 
   return (
-    <section ref={ref} id="why" aria-labelledby="why-h" className="py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="why" aria-labelledby="why-h" className="py-section">
       <div className="wrap">
         <h2 id="why-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-normal tracking-[-0.03em]">
           {TITLE}

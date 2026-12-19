@@ -30,7 +30,7 @@ export default function Envelope() {
   });
 
   return (
-    <section ref={ref} id="find-us" aria-labelledby="find-h" className="bg-header-background py-[clamp(4rem,9vw,7rem)] text-white">
+    <section ref={ref} id="find-us" aria-labelledby="find-h" className="bg-header-background py-section text-white">
       <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div className="relative rounded-card bg-[#f5f1e8] p-8 pt-40 text-foreground sm:p-12 sm:pt-48">
           <h2 id="find-h" className="sr-only">

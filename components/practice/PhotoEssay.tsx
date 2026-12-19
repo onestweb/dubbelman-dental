@@ -77,7 +77,7 @@ export default function PhotoEssay() {
   });
 
   return (
-    <section ref={ref} id="essay" aria-labelledby="essay-h" className="overflow-hidden py-[clamp(4rem,8vw,6rem)] lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
+    <section ref={ref} id="essay" aria-labelledby="essay-h" className="overflow-hidden py-section lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
       <div className="wrap flex items-end justify-between gap-6">
         <h2 id="essay-h" className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">
           A check-up, in eight pictures

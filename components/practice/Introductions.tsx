@@ -41,7 +41,7 @@ export default function Introductions() {
   });
 
   return (
-    <section ref={ref} id="introductions" aria-labelledby="intro-h" className="bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="introductions" aria-labelledby="intro-h" className="bg-surface py-section">
       <div className="wrap">
         <h2 id="intro-h" className="sr-only">
           Who you&rsquo;ll meet

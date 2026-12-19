@@ -79,7 +79,7 @@ export default function Glossary() {
   });
 
   return (
-    <section ref={ref} id="glossary" aria-labelledby="gloss-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <section ref={ref} id="glossary" aria-labelledby="gloss-h" className="py-section">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <h2 id="gloss-h" className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">

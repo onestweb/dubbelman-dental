@@ -69,7 +69,7 @@ export default function Services() {
   );
 
   return (
-    <section ref={ref} id="services" aria-labelledby="services-h" className="overflow-hidden bg-accent py-[clamp(6rem,12vw,10rem)] text-white">
+    <section ref={ref} id="services" aria-labelledby="services-h" className="overflow-hidden bg-accent py-section text-white">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="services-h" className="max-w-[16ch] text-[clamp(2.4rem,5vw,4.6rem)] font-normal leading-[1] tracking-[-0.03em]">

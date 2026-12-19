@@ -52,7 +52,7 @@ export default function Dentist() {
   });
 
   return (
-    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="overflow-hidden bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="overflow-hidden bg-surface py-section">
       <div className="wrap">
         <h2 id="dentist-h" data-up className="text-[clamp(2.4rem,5vw,4.6rem)] font-normal tracking-[-0.03em]">
           {TITLE}

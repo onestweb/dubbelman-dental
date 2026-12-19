@@ -39,7 +39,7 @@ export default function CircleHero({ title, text, photo, children }: Props) {
   return (
     <section ref={ref} id="hero" aria-labelledby="page-h" className="overflow-x-clip pt-32 lg:pt-40">
       <div className="wrap grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-        <h1 id="page-h" className="text-[clamp(2.8rem,7vw,6.6rem)] font-normal leading-[0.95] tracking-[-0.035em]">
+        <h1 id="page-h" className="text-[clamp(2.6rem,5.6vw,5.4rem)] font-normal leading-[0.95] tracking-[-0.035em]">
           <SplitWords>{title}</SplitWords>
         </h1>
         <div data-up className="grid gap-6 lg:pb-3">

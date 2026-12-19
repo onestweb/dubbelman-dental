@@ -18,7 +18,7 @@ type Props = { id: string; title: string; items: { q: string; a: string }[] };
 
 export default function LettersPage({ id, title, items }: Props) {
   return (
-    <Reveal id={id} labelledBy={`${id}-h`} className="py-[clamp(4rem,9vw,7rem)]">
+    <Reveal id={id} labelledBy={`${id}-h`} className="py-section">
       <div className="wrap">
         <h2 id={`${id}-h`} className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">
           {title}

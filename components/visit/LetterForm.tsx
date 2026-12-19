@@ -63,7 +63,7 @@ export default function LetterForm() {
   const blank = "mx-1 inline-block min-h-11 rounded-none border-0 border-b-2 border-brand bg-transparent px-1 align-baseline [font:inherit] text-brand outline-none focus:border-foreground focus:bg-white/60";
 
   return (
-    <section id="contact" aria-labelledby="letter-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <section id="contact" aria-labelledby="letter-h" className="py-section">
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap">
         <h2 id="letter-h" className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">

@@ -35,7 +35,7 @@ export default function Reviews() {
   });
 
   return (
-    <section ref={ref} id="reviews" aria-labelledby="reviews-h" className="bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="reviews" aria-labelledby="reviews-h" className="bg-surface py-section">
       <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <h2 id="reviews-h" className="sr-only">

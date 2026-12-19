@@ -26,7 +26,7 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const STATEMENT = ["A family practice in Riebeeckstad,", "where the whole team knows your name."];
+const STATEMENT = ["A family practice", "that knows your name."];
 const COLS = [
   "Dubbelman Dental is a general practice at 81 Craib Avenue. We see children, parents and grandparents for check-ups, cleaning, fillings, crowns and the rest of everyday dentistry.",
   "Patients rate us 4.8 out of 5 on Google, and they mention the people by name. That is the kind of practice we want to be: friendly, unhurried and clear about every step.",
@@ -46,7 +46,7 @@ export default function Practice() {
   });
 
   return (
-    <section ref={ref} id="practice" aria-labelledby="practice-h" className="overflow-hidden py-[clamp(6rem,13vw,11rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="overflow-hidden py-section">
       <div className="wrap">
         <div className="grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
           <h2 id="practice-h" className="text-[clamp(2.3rem,4.8vw,4.6rem)] font-normal leading-[1.04] tracking-[-0.03em]">

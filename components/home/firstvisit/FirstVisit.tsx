@@ -44,7 +44,7 @@ export default function FirstVisit() {
   });
 
   return (
-    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="overflow-hidden py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="overflow-hidden py-section">
       <div className="wrap">
         <h2 id="visit-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-normal tracking-[-0.03em]">
           {TITLE}

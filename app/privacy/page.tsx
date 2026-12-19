@@ -21,7 +21,7 @@ export default function PrivacyPage() {
   return (
     <>
       <CircleHero title="Your details, kept simple" text={`How ${SITE.name} handles what you share through this website, explained as plainly as everything else.`} photo={{ src: "/photos/two-at-chair.jpg", alt: "A dentist and assistant at the chair with a patient", pos: "50% 40%" }} />
-      <Reveal id="policy" labelledBy="policy-h" className="py-[clamp(4rem,9vw,7rem)]">
+      <Reveal id="policy" labelledBy="policy-h" className="py-section">
         <div className="wrap">
           <h2 id="policy-h" className="sr-only">
             Privacy policy

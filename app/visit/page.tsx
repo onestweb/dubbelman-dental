@@ -21,7 +21,7 @@ export default function VisitPage() {
   return (
     <>
       <CircleHero
-        title="Come and see us on Craib Avenue"
+        title="Visit us on Craib Avenue"
         text="Write us a line, call, or just come past. Reception confirms a time on WhatsApp or by phone."
         photo={{ src: "/photos/mirror-wide.jpg", alt: "A patient checking his smile in a hand mirror after a visit", pos: "50% 40%" }}
       >

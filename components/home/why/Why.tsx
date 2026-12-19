@@ -27,9 +27,9 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Why families choose Dubbelman";
 const REASONS = [
-  { title: "Rated 4.8 by patients", text: "Families keep coming back and say so on Google. We'd like you to feel the same after your first visit.", src: "/photos/smile-photo.jpg", alt: "A dentist photographing a patient's new smile", pos: "50% 40%" },
-  { title: "Nobody is rushed", text: "Time to talk, time to ask, and time to explain the plan and its cost before we start.", src: "/photos/hygienist-explaining.jpg", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
-  { title: "One practice for the family", text: "Book the children, then yourself, then grandma. We know the whole family's history.", src: "/photos/patient-chair-view.jpg", alt: "A patient relaxing in the dental chair", pos: "50% 50%" },
+  { title: "Rated 4.8 by patients", text: "Families keep coming back and say so on Google. We'd like you to feel the same after your first visit.", src: "/photos/mirror.jpg", alt: "A patient smiling into a hand mirror", pos: "50% 40%" },
+  { title: "Nobody is rushed", text: "Time to talk, time to ask, and time to explain the plan and its cost before we start.", src: "/photos/two-at-chair.jpg", alt: "The dentist and assistant at the chair with a patient", pos: "40% 40%" },
+  { title: "One practice for the family", text: "Book the children, then yourself, then grandma. We know the whole family's history.", src: "/photos/look-up.jpg", alt: "A patient looking up from the dental chair", pos: "50% 50%" },
 ];
 
 /* ==================================================================

@@ -34,7 +34,7 @@ import { SITE } from "@/components/ui/site";
 const TITLE = "The people you'll meet";
 const TEXT = "Patients mention them by name in their reviews, so we will too.";
 const PEOPLE = [
-  { name: SITE.dentist.name, role: "Dentist", note: "Your check-ups, fillings, crowns and every plan explained.", bg: "#2f4a4f", fg: "#ffffff", photo: "/photos/surgery-room-team-sm.jpg" }, // CONFIRM
+  { name: SITE.dentist.name, role: "Dentist", note: "Your check-ups, fillings, crowns and every plan explained.", bg: "#2f4a4f", fg: "#ffffff", photo: "/photos/blue-light-sm.jpg" }, // CONFIRM
   { name: "Ms Dassie", role: "Practice team", note: "Named in patients' reviews for making them feel at home.", bg: "#4e7a5f", fg: "#ffffff" }, // CONFIRM role
   { name: "Ms Jackie", role: "Practice team", note: "Named in patients' reviews for her friendly care.", bg: "#ffffff", fg: "#1e2a24" }, // CONFIRM role
 ];

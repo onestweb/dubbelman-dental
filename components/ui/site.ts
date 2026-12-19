@@ -61,17 +61,17 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About the practice", href: "/#practice" },
-  { label: "Treatments", href: "/treatments" },
-  { label: "Contact", href: "/contact" },
+  { label: "The practice", href: "/practice" },
+  { label: "Treatments A–Z", href: "/a-z" },
+  { label: "Visit Craib Ave", href: "/visit" },
 ] as const;
 
 export const FOOTER_LINKS: { label: string; href: string }[] = [
+  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Your first visit", href: "/#first-visit" },
-  { label: "Patient reviews", href: "/#reviews" },
-  { label: "Questions", href: "/#faq" },
+  { label: "A check-up in pictures", href: "/practice#essay" },
+  { label: "Write us a line", href: "/visit#book" },
+  { label: "Hours and map", href: "/visit#find-us" },
   { label: "Privacy", href: "/privacy" },
 ];
 

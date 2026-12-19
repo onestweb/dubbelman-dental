@@ -28,7 +28,7 @@ import { VISIT_STEPS } from "@/lib/content";
    1. CONTENT
    ================================================================== */
 const TITLE = "Your first visit, step by step";
-const PICS = ["/photos/patient-chair-view-sm.jpg", "/photos/hygienist-explaining-sm.jpg", "/photos/two-dentists-scan-sm.jpg", "/photos/dentist-patient-light-sm.jpg"];
+const PICS = ["/photos/look-up-sm.jpg", "/photos/two-at-chair-sm.jpg", "/photos/exam-sm.jpg", "/photos/probe-sm.jpg"];
 const STEP = ["md:ml-0", "md:ml-[14%]", "md:ml-[28%]", "md:ml-[42%]"];
 
 /* ==================================================================
@@ -63,7 +63,7 @@ export default function FirstVisit() {
           ))}
         </ol>
         <div className="mt-12 md:ml-[42%]">
-          <Button href="/contact">Book your first visit</Button>
+          <Button href="/visit">Book your first visit</Button>
         </div>
       </div>
     </section>

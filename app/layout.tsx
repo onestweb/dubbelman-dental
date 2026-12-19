@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | Family dentist in Riebeeckstad, Welkom`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   robots: SITE.verified ? undefined : { index: false, follow: false },
-  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/smile-photo.jpg"] },
+  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/mirror.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#2f4a4f" };

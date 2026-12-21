@@ -10,7 +10,8 @@
    scroll, the left column rises while the right one sinks, so the
    lists slide past each other like two hands working together. Each
    name opens its one-line summary on hover or focus, and links to
-   the treatment. On phones it is one plain column.
+   the treatment. Phones get the same two columns passing each other,
+   with the names set smaller to fit.
    Client references: kopp "Parallax" (things moving at slightly
    different speeds), services "Kaleida" (content shifts on hover).
 
@@ -41,10 +42,15 @@ export default function Services() {
 
   useGsap(ref, (root) => {
     const mm = gsap.matchMedia();
+    const st = { trigger: root, start: "top bottom", end: "bottom top", scrub: true };
+    // the full drift on tablets and desktops, a shorter one on phones (same motion, scaled to the screen)
     mm.add("(min-width: 768px)", () => {
-      const st = { trigger: root, start: "top bottom", end: "bottom top", scrub: true };
       gsap.fromTo(root.querySelector("[data-col='l']"), { y: 120 }, { y: -120, ease: "none", scrollTrigger: st });
       gsap.fromTo(root.querySelector("[data-col='r']"), { y: -60 }, { y: 180, ease: "none", scrollTrigger: st });
+    });
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(root.querySelector("[data-col='l']"), { y: 70 }, { y: -70, ease: "none", scrollTrigger: st });
+      gsap.fromTo(root.querySelector("[data-col='r']"), { y: -35 }, { y: 105, ease: "none", scrollTrigger: st });
     });
     return () => mm.revert();
   });
@@ -54,12 +60,12 @@ export default function Services() {
       {pick(ids).map((t) => (
         <li key={t.id}>
           <Link href={`/a-z#${t.id}`} className="group block py-3">
-            <span className="f-head block text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.05] tracking-[-0.02em] transition-[color,transform] duration-500 ease-site group-hover:translate-x-2 group-hover:italic group-hover:text-[var(--on-dark)] group-focus-visible:italic">
+            <span className="f-head block text-[clamp(1.3rem,5.2vw,1.8rem)] md:text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.05] tracking-[-0.02em] transition-[color,transform] duration-500 ease-site group-hover:translate-x-2 group-hover:italic group-hover:text-[var(--on-dark)] group-focus-visible:italic">
               {t.name}
             </span>
             <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-site group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
               <span className="overflow-hidden">
-                <span className="block pt-1.5 text-[16px] text-white/75 group-hover:translate-x-2">{t.short}</span>
+                <span className="block pt-1.5 text-[15px] text-white/75 md:text-[16px] group-hover:translate-x-2">{t.short}</span>
               </span>
             </span>
           </Link>
@@ -79,7 +85,7 @@ export default function Services() {
             Every treatment
           </Button>
         </div>
-        <div className="mt-16 grid gap-2 md:grid-cols-2 md:gap-16">
+        <div className="mt-16 grid grid-cols-2 gap-5 pb-16 md:gap-16 md:pb-0">
           <Col ids={LEFT} side="l" />
           <Col ids={RIGHT} side="r" />
         </div>

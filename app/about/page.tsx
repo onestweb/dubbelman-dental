@@ -6,6 +6,7 @@ import BookingBand from "@/components/home/booking/BookingBand";
 import CircleHero from "@/components/inner/CircleHero";
 import Introductions from "@/components/practice/Introductions";
 import VisitBook from "@/components/practice/VisitBook";
+import Team from "@/components/samples/Team";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -22,6 +23,7 @@ export default function AboutPage() {
       />
       <Approach />
       <Introductions />
+      <Team />
       <VisitBook />
       <BookingBand />
     </>

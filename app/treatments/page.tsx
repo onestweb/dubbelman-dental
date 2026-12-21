@@ -8,6 +8,7 @@ import BookingBand from "@/components/home/booking/BookingBand";
 import CircleHero from "@/components/inner/CircleHero";
 import LettersPage from "@/components/visit/LettersPage";
 import { TREATMENT_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Treatments",
@@ -23,6 +24,7 @@ export default function TreatmentsPage() {
         photo={{ src: "/photos/probe.jpg", alt: "A dentist checking a patient's tooth with a probe and mirror", pos: "45% 40%" }}
       />
       <CardFile />
+      <BeforeAfter start={2} />
       <Glossary />
       <LettersPage id="treatment-letters" title="Questions about treatment" items={TREATMENT_FAQ} />
       <BookingBand title="Not sure what it is?" text="You don't need to know. Ask for an assessment, and the dentist will talk you through the options." />

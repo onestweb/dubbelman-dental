@@ -31,8 +31,8 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const LINES = ["Two of", "everything.", "One family."];
-const TEXT = "A family dentist in Riebeeckstad, rated 4.8 by patients on Google. Two hands for every job, and always time to explain.";
+const LINES = ["A dentist in", "Riebeeckstad."];
+const TEXT = "General dental care at 81 Craib Avenue. Tell us what is on your mind, and we will talk you through the options.";
 const VIDEO = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg", label: "A dentist treating a calm patient" };
 // The two circles in a 1000 x 700 box
 const C1 = { cx: 400, cy: 350, r: 300 };
@@ -67,7 +67,7 @@ export default function Hero() {
           <h1 id="hero-heading" className="text-[clamp(3rem,7vw,7rem)] font-normal leading-[0.95] tracking-[-0.035em]">
             {LINES.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.06em]">
-                <span data-line className={`block ${i === 2 ? "italic text-brand" : ""}`}>
+                <span data-line className={`block ${i === 1 ? "italic text-brand" : ""}`}>
                   {l}
                 </span>
               </span>
@@ -77,8 +77,8 @@ export default function Hero() {
             {TEXT}
           </p>
           <div data-up className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href="/visit" size="lg">
-              Book a visit
+            <Button href="/#book" size="lg">
+              Book an Appointment
             </Button>
             <a href={`tel:${SITE.phone.tel}`} className="py-2 text-[17px] font-semibold underline decoration-brand decoration-2 underline-offset-[6px]">
               {SITE.phone.display}
@@ -117,7 +117,7 @@ export default function Hero() {
             </svg>
           </div>
           <figcaption data-up className="mt-2 text-right text-[14px] text-muted">
-            Two circles, one family
+            Patient and practice, talking it through
           </figcaption>
         </figure>
       </div>

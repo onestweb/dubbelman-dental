@@ -27,10 +27,10 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const STATEMENT = ["A family practice", "that knows your name."];
+const STATEMENT = ["A dental practice", "on Craib Avenue."];
 const COLS = [
-  "Dubbelman Dental is a general practice at 81 Craib Avenue. We see children, parents and grandparents for check-ups, cleaning, fillings, crowns and the rest of everyday dentistry.",
-  "Patients rate us 4.8 out of 5 on Google, and they mention the people by name. That is the kind of practice we want to be: friendly, unhurried and clear about every step.",
+  "Dubbelman Dental is a general practice at 81 Craib Avenue. Visits start with a conversation and an examination, whether you come for a check-up, a sore tooth or something you would like to change.",
+  "You hear what was found and what your options are, in everyday language. Ask what each one involves and costs, then decide what you would like to do.",
 ];
 const PHOTO = { src: "/photos/clip-1.jpg", alt: "A dentist and assistant treating a relaxed patient", pos: "50% 40%" };
 
@@ -69,7 +69,7 @@ export default function Practice() {
           ))}
         </div>
         <div data-up className="mt-10">
-          <Button href="/a-z">Our treatments</Button>
+          <Button href="/treatments">See the treatments</Button>
         </div>
       </div>
     </section>

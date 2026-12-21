@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   LETTERS PAGE (visit and a-z pages)
+   LETTERS PAGE (Home and Treatments pages)
    ------------------------------------------------------------------
    <LettersPage id="..." title="..." items={[{ q, a }]} />
 
@@ -26,7 +26,7 @@ export default function LettersPage({ id, title, items }: Props) {
         <div className="mt-12 gap-14 md:columns-2">
           {items.map((x) => (
             <article data-up key={x.q} className="mb-12 break-inside-avoid">
-              <h3 className="f-head text-[clamp(1.45rem,2.2vw,1.85rem)] font-normal italic leading-[1.25]">&ldquo;{x.q}&rdquo;</h3>
+              <h3 className="f-head text-[clamp(1.45rem,2.2vw,1.85rem)] font-normal italic leading-[1.25]">{x.q}</h3>
               <p className="mt-4 text-[17px]">
                 <span className="font-semibold text-brand">Dubbelman Dental: </span>
                 {x.a}

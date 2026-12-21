@@ -29,7 +29,7 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Why families choose Dubbelman";
+const TITLE = "How we work";
 const SHEET = "polygon(0.0% 0.0%, 16.7% 0.0%, 33.3% 0.0%, 50.0% 0.0%, 66.7% 0.0%, 83.3% 0.0%, 100.0% 0.0%, 100.0% 16.7%, 100.0% 33.3%, 100.0% 50.0%, 100.0% 66.7%, 100.0% 83.3%, 100.0% 100.0%, 83.3% 100.0%, 66.7% 100.0%, 50.0% 100.0%, 33.3% 100.0%, 16.7% 100.0%, 0.0% 100.0%, 0.0% 83.3%, 0.0% 66.7%, 0.0% 50.0%, 0.0% 33.3%, 0.0% 16.7%)";
 const BALL = [
   "polygon(34.9% 37.1%, 32.9% 24.8%, 41.5% 23.1%, 50.0% 29.9%, 57.2% 27.1%, 63.5% 30.1%, 71.7% 31.5%, 78.7% 35.9%, 70.0% 45.4%, 69.5% 50.0%, 82.9% 57.5%, 73.2% 61.4%, 73.1% 69.7%, 59.5% 64.0%, 57.0% 72.2%, 50.0% 77.2%, 44.0% 69.0%, 32.0% 76.5%, 25.1% 71.2%, 33.1% 58.3%, 31.2% 54.3%, 21.3% 50.0%, 15.3% 42.1%, 27.6% 39.0%)",
@@ -38,9 +38,9 @@ const BALL = [
 ];
 const CREASES = ["M24 68 L37 75 L63 8 L1 105", "M26 29 L100 59 L84 60 L64 19", "M63 109 L52 93 L67 8 L76 74", "M30 4 L87 59 L72 110 L71 115", "M39 100 L44 117 L88 12 L14 27", "M97 55 L63 38 L51 48 L35 73", "M58 113 L68 116 L86 124 L67 20", "M86 121 L90 71 L71 26 L83 72", "M28 8 L85 124 L9 100 L41 19", "M29 96 L87 6 L61 6 L72 41", "M88 123 L51 125 L31 10 L60 4"];
 const REASONS = [
-  { title: "Rated 4.8 by patients", text: "Families keep coming back and say so on Google. We'd like you to feel the same after your first visit.", src: "/photos/mirror.jpg", alt: "A patient smiling into a hand mirror", pos: "50% 40%" },
-  { title: "Nobody is rushed", text: "Time to talk, time to ask, and time to explain the plan and its cost before we start.", src: "/photos/two-at-chair.jpg", alt: "The dentist and assistant at the chair with a patient", pos: "40% 40%" },
-  { title: "One practice for the family", text: "Book the children, then yourself, then grandma. We know the whole family's history.", src: "/photos/look-up.jpg", alt: "A patient looking up from the dental chair", pos: "50% 50%" },
+  { title: "We start by listening", text: "Tell the dentist what brought you in, what worries you and what you would like to understand.", src: "/photos/mirror.jpg", alt: "A patient smiling into a hand mirror", pos: "50% 40%" },
+  { title: "We explain what we find", text: "Ask to see it on the X-ray or in the mirror, and ask again if something is not clear.", src: "/photos/two-at-chair.jpg", alt: "The dentist and assistant at the chair with a patient", pos: "40% 40%" },
+  { title: "You decide what's next", text: "Go through the options, ask what each one costs and take the time you need to choose.", src: "/photos/look-up.jpg", alt: "A patient looking up from the dental chair", pos: "50% 50%" },
 ];
 
 /* ==================================================================

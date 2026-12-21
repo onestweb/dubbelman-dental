@@ -24,7 +24,7 @@ import { openWhatsApp } from "@/lib/wa";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const REASONS = ["a check-up", "a clean", "a sore tooth", "a filling", "a crown", "whitening", "something else"];
+const REASONS = ["a check-up", "an assessment (I'm not sure what I need)", "a sore tooth", "a broken tooth", "missing teeth", "something else"];
 const METHODS = ["WhatsApp", "a phone call", "email"];
 
 /* ==================================================================
@@ -69,7 +69,7 @@ export default function LetterForm() {
         <h2 id="letter-h" className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">
           Write us a line
         </h2>
-        <p className="mt-4 max-w-lg text-[18px] text-muted">Fill in the blanks. Reception replies to confirm a time.</p>
+        <p className="mt-4 max-w-lg text-[18px] text-muted">Fill in the blanks. This is a request: your appointment is set once reception replies with a time.</p>
 
         {sent ? (
           <div className="mt-10 rounded-card bg-surface p-8 sm:p-14" role="status">

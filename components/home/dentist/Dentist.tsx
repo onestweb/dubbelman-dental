@@ -5,7 +5,7 @@
    ------------------------------------------------------------------
    <Dentist />  id="dentist" (nav and footer: "Meet the team")
 
-   The people patients mention by name, as overlapping circles: three
+   The people at the practice, as overlapping circles: three
    round frames in a row that slide together as you scroll until they
    overlap like the logo's double b. Each frame is a colour field with
    the person's name set large in the serif, and the dentist's circle
@@ -14,9 +14,8 @@
    Client references: Lazman Studio "Team: The Diptych", kopp
    testimonials "Two-in-one".
 
-   TO CONFIRM: Dr Dubbelman's full name and qualifications, and Ms
-   Dassie's and Ms Jackie's roles. Their names come from the practice's
-   Google reviews. No portraits until the practice supplies real ones.
+   TO CONFIRM: Dr Dubbelman's full name and qualifications, and who
+   else patients will meet. No portraits until the practice supplies real ones.
 
    Sections in this file:
      1. CONTENT
@@ -32,11 +31,11 @@ import { SITE } from "@/components/ui/site";
    1. CONTENT
    ================================================================== */
 const TITLE = "The people you'll meet";
-const TEXT = "Patients mention them by name in their reviews, so we will too.";
+const TEXT = "Three circles you will meet on your first visit.";
 const PEOPLE = [
-  { name: SITE.dentist.name, role: "Dentist", note: "Your check-ups, fillings, crowns and every plan explained.", bg: "#2f4a4f", fg: "#ffffff", photo: "/photos/blue-light-sm.jpg" }, // CONFIRM
-  { name: "Ms Dassie", role: "Practice team", note: "Named in patients' reviews for making them feel at home.", bg: "#4e7a5f", fg: "#ffffff" }, // CONFIRM role
-  { name: "Ms Jackie", role: "Practice team", note: "Named in patients' reviews for her friendly care.", bg: "#ffffff", fg: "#1e2a24" }, // CONFIRM role
+  { name: SITE.dentist.name, role: "Dentist", note: "Examines your teeth and gums, and talks you through the options.", bg: "#2f4a4f", fg: "#ffffff", photo: "/photos/blue-light-sm.jpg" }, // CONFIRM
+  { name: "Reception", role: "First contact", note: "Helps with appointments, changes and questions about costs or medical aid.", bg: "#4e7a5f", fg: "#ffffff" },
+  { name: "Chairside team", role: "In the room", note: "Assists the dentist during your visit.", bg: "#ffffff", fg: "#1e2a24" }, // CONFIRM names and roles, with permission
 ];
 
 /* ==================================================================

@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   WHO YOU'LL MEET (practice page)
+   WHO YOU'LL MEET (About Us page)
    ------------------------------------------------------------------
    <Introductions />  id="introductions"
 
@@ -9,10 +9,10 @@
    people at Craib Avenue in the order you meet them. Each name carries
    a small circle in its tone, like the overlapping circles of the
    mark; the circles roll in one after another as the sentence reads
-   in, and the Google rating closes the paragraph.
+   in.
 
-   TO CONFIRM: Dr Dubbelman's full name, and Ms Dassie's and Ms
-   Jackie's roles (their names come from the practice's Google reviews).
+   TO CONFIRM: Dr Dubbelman's full name, qualifications and HPCSA
+   registration, and whether the team wants to be named.
    ================================================================== */
 
 import { useRef } from "react";
@@ -20,7 +20,7 @@ import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { SITE } from "@/components/ui/site";
 
-const REVIEWS = "https://www.google.com/maps/search/?api=1&query=Dubbelman+Dental+Riebeeckstad+Welkom";
+const GOOGLE = "https://www.google.com/maps/search/?api=1&query=Dubbelman+Dental+Riebeeckstad+Welkom";
 
 function Who({ name, bg, fg }: { name: string; bg: string; fg: string }) {
   return (
@@ -47,14 +47,14 @@ export default function Introductions() {
           Who you&rsquo;ll meet
         </h2>
         <p data-para className="f-head max-w-[22ch] text-[clamp(2rem,4.6vw,4.2rem)] leading-[1.12] tracking-[-0.02em] lg:max-w-[24ch]">
-          At {SITE.street} you&rsquo;re welcomed by <Who name="Ms Dassie" bg="#4e7a5f" fg="#fff" /> and <Who name="Ms Jackie" bg="#fff" fg="#2f4a4f" />, looked after by <Who name="Dr Dubbelman" bg="#2f4a4f" fg="#fff" />, and sent home with a time for the next visit. Families here rate it 4.8 out of 5.
+          At {SITE.street} you&rsquo;re welcomed by <Who name="Reception" bg="#4e7a5f" fg="#fff" />, examined by <Who name="Dr Dubbelman" bg="#2f4a4f" fg="#fff" /> with the <Who name="Chairside team" bg="#fff" fg="#2f4a4f" /> beside you, and sent home knowing what your options are.
         </p>
         <div className="mt-12 flex flex-wrap gap-3">
-          <Button href={REVIEWS} external>
+          <Button href={GOOGLE} external>
             Read the Google reviews
           </Button>
-          <Button href="/visit#book" variant="light">
-            Book a visit
+          <Button href="/#book" variant="light">
+            Book Appointment
           </Button>
         </div>
       </div>

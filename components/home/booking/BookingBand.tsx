@@ -18,11 +18,11 @@ import { useRef } from "react";
 import Button from "@/components/buttons/Button";
 import { TOOTH } from "@/components/ui/brand/Logo";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
-import { SITE, whatsappHref } from "@/components/ui/site";
+import { CTA, SITE } from "@/components/ui/site";
 
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
 
-export default function BookingBand({ title = "Come and meet the family.", text = "Book a check-up for yourself or the whole household. We'll make time to explain everything." }: Props) {
+export default function BookingBand({ title = "Tell us what you need.", text = "Write us a line, call, or send a WhatsApp message. Reception will confirm your time." }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {
@@ -43,11 +43,11 @@ export default function BookingBand({ title = "Come and meet the family.", text 
           {text}
         </p>
         <div data-up className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button href={`tel:${SITE.phone.tel}`} size="lg">
-            Call {SITE.phone.display}
+          <Button href={CTA.href} size="lg">
+            {CTA.label}
           </Button>
-          <Button href={whatsappHref("Hi Dubbelman Dental, I'd like to book an appointment.")} external variant="sage" size="lg">
-            WhatsApp us
+          <Button href={`tel:${SITE.phone.tel}`} variant="sage" size="lg">
+            Call {SITE.phone.display}
           </Button>
         </div>
       </div>

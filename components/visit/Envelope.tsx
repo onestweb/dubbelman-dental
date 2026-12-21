@@ -46,7 +46,7 @@ export default function Envelope() {
                 <textPath href="#stamp-path">RIEBEECKSTAD · WELKOM · RIEBEECKSTAD ·</textPath>
               </text>
             </svg>
-            <span className={`relative grid size-14 place-items-center rounded-full text-center text-[12px] font-semibold leading-tight sm:size-16 ${open?.open ? "bg-brand text-white" : "bg-surface text-foreground"}`}>{open ? (open.open ? "Open now" : "Closed now") : ""}</span>
+            <span className="relative grid size-14 place-items-center rounded-full bg-brand text-center text-[13px] font-semibold leading-tight text-white sm:size-16">81</span>
           </div>
           <p className="text-[16px] text-muted">To</p>
           <address className="f-head mt-3 text-[clamp(1.8rem,3.4vw,2.8rem)] not-italic leading-[1.15]">

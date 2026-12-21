@@ -29,7 +29,7 @@ import { TREATMENTS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Everyday dentistry, done properly";
+const TITLE = "Everyday dentistry, in everyday words";
 const LEFT = ["check-up", "cleaning", "gums", "fillings", "children"];
 const RIGHT = ["crowns", "whitening", "extractions", "root-canal", "dentures"];
 
@@ -59,7 +59,7 @@ export default function Services() {
     <ul data-col={side} className="grid gap-2">
       {pick(ids).map((t) => (
         <li key={t.id}>
-          <Link href={`/a-z#${t.id}`} className="group block py-3">
+          <Link href={`/treatments#${t.id}`} className="group block py-3">
             <span className="f-head block text-[clamp(1.3rem,5.2vw,1.8rem)] md:text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.05] tracking-[-0.02em] transition-[color,transform] duration-500 ease-site group-hover:translate-x-2 group-hover:italic group-hover:text-[var(--on-dark)] group-focus-visible:italic">
               {t.name}
             </span>
@@ -81,7 +81,7 @@ export default function Services() {
           <h2 id="services-h" className="max-w-[16ch] text-[clamp(2.4rem,5vw,4.6rem)] font-normal leading-[1] tracking-[-0.03em]">
             {TITLE}
           </h2>
-          <Button href="/a-z" variant="light">
+          <Button href="/treatments" variant="light">
             Every treatment
           </Button>
         </div>

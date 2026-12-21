@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Karla } from "next/font/google";
 import Footer from "@/components/ui/footer/Footer";
 import Assistant from "@/components/ui/assistant/Assistant";
+import HashSettle from "@/components/ui/motion/HashSettle";
 import { SmoothScroll } from "@/components/ui/motion/motion";
 import Navbar from "@/components/ui/navbar/Navbar";
 import { SITE } from "@/components/ui/site";
@@ -13,7 +14,7 @@ const bodyFont = Karla({ variable: "--font-body-face", subsets: ["latin"], weigh
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} | Family dentist in Riebeeckstad, Welkom`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name} | Dentist in Riebeeckstad, Welkom`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   robots: SITE.verified ? undefined : { index: false, follow: false },
   openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/mirror.jpg"] },
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll />
+        <HashSettle />
         <Navbar />
         <main id="main" className="flex-1">
           {children}

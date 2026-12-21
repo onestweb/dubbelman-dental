@@ -1,12 +1,12 @@
 "use client";
 
 /* ==================================================================
-   A VISIT, PAGE BY PAGE  (/practice)
+   A VISIT, PAGE BY PAGE  (About Us page)
    ------------------------------------------------------------------
    <VisitBook />  id="essay"
 
    An open photo book (after Framer "Folio Flow" and "Digital
-   Storybook"). A visit to the practice in eight photographs, two to a
+   Storybook"). A dental visit in eight photographs, two to a
    spread on wide screens and one to a page on phones, each with a
    short handwritten-feeling caption on cream paper. Turning on (the
    arrows, a swipe, arrow keys, or a tap on the right-hand page) lifts
@@ -31,14 +31,14 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "A check-up, in eight pictures";
 const PAGES = [
-  { src: "/photos/two-at-chair.jpg", alt: "The dentist and her assistant at the chair with a patient", pos: "50% 40%", cap: "The chair, the light and two pairs of hands." },
-  { src: "/photos/look-up.jpg", alt: "A patient looking up from the chair while the dentist works", pos: "50% 30%", cap: "A minute to settle before anything starts." },
-  { src: "/photos/exam.jpg", alt: "The dentist examining a patient's teeth", pos: "55% 40%", cap: "Every tooth checked, one by one." },
-  { src: "/photos/probe.jpg", alt: "The dentist checking a tooth with a probe and mirror", pos: "45% 40%", cap: "A look along the gum line, where trouble often starts first." },
-  { src: "/photos/tools.jpg", alt: "The dentist and assistant working together on a patient", pos: "50% 30%", cap: "If something needs doing, you hear what and why first." },
-  { src: "/photos/blue-light.jpg", alt: "A curing light setting a filling", pos: "50% 30%", cap: "A filling set with a blue light, in the colour of the tooth." },
-  { src: "/photos/mirror-wide.jpg", alt: "A patient looking at his smile in a hand mirror", pos: "50% 40%", cap: "Then the mirror, so you can see it too." },
-  { src: "/photos/mirror.jpg", alt: "A patient smiling into a hand mirror held by the dentist", pos: "40% 40%", cap: "And the next check-up, booked before you leave." },
+  { src: "/photos/two-at-chair.jpg", alt: "A dentist and an assistant at the chair with a patient", pos: "50% 40%", cap: "The chair, the light and two pairs of hands." },
+  { src: "/photos/look-up.jpg", alt: "A patient looking up from the chair while the dentist works", pos: "50% 30%", cap: "Settling in before the examination." },
+  { src: "/photos/exam.jpg", alt: "The dentist examining a patient's teeth", pos: "55% 40%", cap: "The dentist examines your teeth." },
+  { src: "/photos/probe.jpg", alt: "The dentist checking a tooth with a probe and mirror", pos: "45% 40%", cap: "A look along the gum line too." },
+  { src: "/photos/tools.jpg", alt: "The dentist and assistant working together on a patient", pos: "50% 30%", cap: "If treatment is suggested, ask what it is and why." },
+  { src: "/photos/blue-light.jpg", alt: "A curing light setting a filling", pos: "50% 30%", cap: "A curing light, used to set some fillings." },
+  { src: "/photos/mirror-wide.jpg", alt: "A patient looking at his smile in a hand mirror", pos: "50% 40%", cap: "A mirror, so you can see it too." },
+  { src: "/photos/mirror.jpg", alt: "A patient smiling into a hand mirror held by the dentist", pos: "40% 40%", cap: "Before you go, ask when to come back." },
 ];
 type P = (typeof PAGES)[number];
 

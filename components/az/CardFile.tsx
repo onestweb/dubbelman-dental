@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   THE CARD FILE  (/a-z)
+   THE CARD FILE  (Treatments page)
    ------------------------------------------------------------------
    <CardFile />  id="card-file"
 
@@ -21,13 +21,14 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
-import { TREATMENTS } from "@/lib/content";
+import { GROUPS, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
 const TITLE = "Flip through the file";
-const TEXT = "Every treatment on its own card, A to Z. Turn the cards, or tap a letter.";
+const TEXT = "Every treatment on its own card, A to Z. Turn the cards, or tap a letter. The full explanations are below.";
+const KIND = Object.fromEntries(GROUPS.map((g) => [g.id, g.name]));
 const CARDS = [...TREATMENTS].sort((a, b) => a.name.localeCompare(b.name));
 
 /* ==================================================================
@@ -89,12 +90,12 @@ export default function CardFile() {
                   <span aria-hidden className="absolute -top-6 left-[calc(8%+var(--x))] grid h-7 w-12 place-items-center rounded-t-[10px] bg-background text-[15px] font-semibold text-brand" style={{ ["--x" as string]: `${(i % 6) * 13}%` }}>
                     {c.name[0]}
                   </span>
-                  <p className="text-[15px] font-semibold text-brand">{c.time}</p>
+                  <p className="text-[15px] font-semibold text-brand">{KIND[c.group]}</p>
                   <h3 className="mt-2 text-[clamp(1.7rem,3.4vw,2.4rem)] font-normal leading-tight tracking-[-0.02em]">{c.name}</h3>
                   <p className="mt-3 text-[17px] leading-relaxed text-muted">{c.long}</p>
                   {k === 0 && (
                     <Link href={`#${c.id}`} className="absolute bottom-6 right-6 text-[16px] font-semibold underline decoration-brand decoration-2 underline-offset-[6px] sm:bottom-8 sm:right-8">
-                      In the dictionary
+                      Read more
                     </Link>
                   )}
                 </article>

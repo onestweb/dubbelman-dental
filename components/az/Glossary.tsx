@@ -1,68 +1,45 @@
 "use client";
 
 /* ==================================================================
-   TREATMENTS A–Z (a-z page)
+   TREATMENTS, GROUP BY GROUP (Treatments page)
    ------------------------------------------------------------------
    <Glossary />  id="glossary"; every entry keeps its treatment's id so
-   links like /a-z#fillings still land on it.
+   links like /treatments#fillings land on it.
 
-   The treatments as a dictionary: headwords in Fraunces, a short
-   definition, then what happens and how long it takes, with "see
-   also" links between related entries. A letter rail runs down the
-   left on desktop (across the top on phones); letters with no entry
-   are greyed out. A search box filters the dictionary as you type,
-   matching names and the words people actually use ("pull",
+   The treatments as an illustrated dictionary, set out by what they
+   are for: headwords in Fraunces on the left, the answers on the
+   right. A list of the groups stays beside the entries on desktop
+   (across the top on phones). A search box filters the entries as you
+   type, matching names and the words people actually use ("pull",
    "white", "bleeding"). Each entry rises into place as it scrolls in.
 
    TO CONFIRM: which treatments the practice offers (lib/content.ts).
    ================================================================== */
 
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
-import { TREATMENTS } from "@/lib/content";
+import TreatmentFacts from "@/components/ui/treatment/TreatmentFacts";
+import { EXAM_NOTE, GROUPS, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const HEAD: Record<string, string> = {
-  "check-up": "Check-up",
-  assessment: "Assessment",
-  cleaning: "Scale and polish",
-  gums: "Gum care",
-  fillings: "Filling",
-  crowns: "Crown and bridge",
-  whitening: "Whitening",
-  extractions: "Extraction",
-  "root-canal": "Root canal",
-  dentures: "Dentures",
-  children: "Children's dentistry",
-};
-const ALSO: Record<string, string[]> = {
-  "check-up": ["cleaning", "assessment"],
-  assessment: ["check-up"],
-  cleaning: ["gums", "check-up"],
-  gums: ["cleaning"],
-  fillings: ["crowns", "root-canal"],
-  crowns: ["fillings", "root-canal"],
-  whitening: ["cleaning"],
-  extractions: ["dentures", "root-canal"],
-  "root-canal": ["crowns", "extractions"],
-  dentures: ["extractions"],
-  children: ["check-up"],
-};
 const WORDS: Record<string, string> = {
-  "check-up": "exam look x-ray routine six months",
+  "check-up": "exam look x-ray routine",
+  assessment: "new patient first not sure",
   cleaning: "clean hygiene tartar plaque",
-  gums: "bleeding gum disease",
+  gums: "bleeding gum disease swollen",
   fillings: "hole cavity chip decay",
-  crowns: "cap broken missing gap",
+  crowns: "cap broken cracked missing gap",
   whitening: "white bleach stain yellow",
   extractions: "pull remove out wisdom",
-  "root-canal": "nerve infection abscess pain",
-  dentures: "false teeth plate",
+  "root-canal": "nerve infection abscess pain sore",
+  dentures: "false teeth plate missing",
   children: "kids child baby",
 };
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+// The children group and the children treatment share an id, so the group takes its own
+const anchor = (id: string) => (id === "children" ? "for-children" : id);
 
 /* ==================================================================
    2. SECTION
@@ -70,9 +47,11 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 export default function Glossary() {
   const ref = useRef<HTMLElement | null>(null);
   const [q, setQ] = useState("");
-  const entries = useMemo(() => TREATMENTS.map((t) => ({ ...t, head: HEAD[t.id] ?? t.name })).sort((a, b) => a.head.localeCompare(b.head)), []);
-  const shown = entries.filter((e) => !q.trim() || `${e.head} ${e.name} ${e.short} ${WORDS[e.id] ?? ""}`.toLowerCase().includes(q.trim().toLowerCase()));
-  const have = new Set(shown.map((e) => e.head[0].toUpperCase()));
+  const term = q.trim().toLowerCase();
+  const groups = GROUPS.map((g) => ({
+    ...g,
+    items: TREATMENTS.filter((t) => t.group === g.id && (!term || `${t.name} ${t.short} ${WORDS[t.id] ?? ""}`.toLowerCase().includes(term))),
+  })).filter((g) => g.items.length > 0);
 
   useGsap(ref, (root) => {
     root.querySelectorAll<HTMLElement>("[data-entry]").forEach((el) => gsap.from(el, { y: 36, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
@@ -82,75 +61,52 @@ export default function Glossary() {
     <section ref={ref} id="glossary" aria-labelledby="gloss-h" className="py-section">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-          <h2 id="gloss-h" className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">
-            Look it up
-          </h2>
+          <div>
+            <h2 id="gloss-h" className="text-[clamp(2.2rem,4.6vw,4rem)] font-normal tracking-[-0.03em]">
+              Look it up
+            </h2>
+            <p className="mt-4 max-w-md text-[17px] text-muted">{EXAM_NOTE}</p>
+          </div>
           <label className="grid gap-2 text-[15px] font-semibold">
             Search the treatments
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try “pull”, “white” or “bleeding”" className="min-h-14 w-full rounded-[12px] bg-surface px-5 text-[17px] font-normal outline-none focus:ring-2 focus:ring-brand lg:w-96" />
           </label>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[3rem_1fr] lg:gap-14">
-          <nav aria-label="Letters" className="lg:sticky lg:top-28 lg:self-start">
-            <ol className="flex flex-wrap gap-x-1 gap-y-0.5 lg:grid lg:gap-0">
-              {LETTERS.map((l) => {
-                const on = have.has(l);
-                const first = shown.find((e) => e.head[0].toUpperCase() === l);
-                return (
-                  <li key={l}>
-                    {on && first ? (
-                      <a href={`#${first.id}`} className="f-head grid min-h-9 min-w-9 place-items-center rounded-full text-[18px] text-brand transition-colors hover:bg-brand hover:text-white lg:min-h-7">
-                        {l}
-                      </a>
-                    ) : (
-                      <span aria-hidden="true" className="f-head grid min-h-9 min-w-9 place-items-center text-[18px] text-foreground/25 lg:min-h-7">
-                        {l}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
+        <div className="mt-14 grid gap-10 lg:grid-cols-[13rem_1fr] lg:gap-16">
+          <nav aria-label="Kinds of treatment" className="lg:sticky lg:top-28 lg:self-start">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 lg:grid lg:gap-1">
+              {groups.map((g) => (
+                <li key={g.id}>
+                  <a href={`#${anchor(g.id)}`} className="inline-flex min-h-11 items-center text-[16px] font-semibold text-brand underline-offset-4 hover:underline">
+                    {g.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <dl className="grid">
-            {shown.length === 0 && <p className="f-head text-[24px] italic">No entry for that. Ask us on WhatsApp and we&rsquo;ll explain.</p>}
-            {shown.map((e, n) => {
-              const letter = e.head[0].toUpperCase();
-              const newLetter = n === 0 || shown[n - 1].head[0].toUpperCase() !== letter;
-              return (
-                <div key={e.id} id={e.id} data-entry className="scroll-mt-28 grid gap-4 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
-                  <dt>
-                    {newLetter && (
-                      <span aria-hidden="true" className="f-head mb-2 block text-[15px] text-brand">
-                        {letter}
-                      </span>
-                    )}
-                    <span className="f-head block text-[clamp(2rem,4vw,3.4rem)] leading-[1] tracking-[-0.03em]">{e.head}</span>
-                    <span className="mt-3 block text-[16px] italic text-muted">{e.short}</span>
-                  </dt>
-                  <dd className="grid gap-4 text-[17px]">
-                    <p>{e.long}</p>
-                    <p className="font-semibold">Takes {e.time.toLowerCase()}.</p>
-                    {ALSO[e.id] && (
-                      <p className="text-[16px]">
-                        <span className="italic text-muted">See also </span>
-                        {ALSO[e.id].map((a, i) => (
-                          <span key={a}>
-                            {i > 0 && ", "}
-                            <a href={`#${a}`} onClick={() => setQ("")} className="text-brand underline decoration-1 underline-offset-4">
-                              {HEAD[a]}
-                            </a>
-                          </span>
-                        ))}
-                      </p>
-                    )}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
+          <div className="grid gap-16" aria-live="polite">
+            {groups.length === 0 && <p className="f-head text-[24px] italic">No entry for that. Ask reception and we&rsquo;ll explain.</p>}
+            {groups.map((g) => (
+              <div key={g.id} id={anchor(g.id)} className="scroll-mt-28">
+                <h3 className="f-head text-[clamp(1.4rem,2.2vw,1.8rem)] font-normal italic text-brand">{g.name}</h3>
+                <p className="mt-1 text-[16px] text-muted">{g.intro}</p>
+                {g.items.map((t) => (
+                  <article key={t.id} id={t.id} data-entry className="grid scroll-mt-28 gap-5 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
+                    <div>
+                      <h4 className="f-head text-[clamp(1.8rem,3.2vw,2.8rem)] font-normal leading-[1.05] tracking-[-0.03em]">{t.name}</h4>
+                      <p className="mt-3 text-[17px] text-muted">{t.short}</p>
+                    </div>
+                    <div>
+                      <p className="text-[18px] leading-[1.6]">{t.long}</p>
+                      <TreatmentFacts t={t} className="mt-6" />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

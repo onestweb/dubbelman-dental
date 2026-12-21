@@ -63,7 +63,7 @@ export default function FirstVisit() {
           ))}
         </ol>
         <div className="mt-12 md:ml-[42%]">
-          <Button href="/visit">Book your first visit</Button>
+          <Button href="/#book">Book your first visit</Button>
         </div>
       </div>
     </section>

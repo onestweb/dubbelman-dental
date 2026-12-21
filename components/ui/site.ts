@@ -23,8 +23,8 @@
 export const SITE = {
   name: "Dubbelman Dental",
   short: "Dubbelman",
-  tagline: "Riebeeckstad's family dentist, rated 4.8 on Google.",
-  description: "Dubbelman Dental, 81 Craib Avenue, Riebeeckstad, Welkom. Family dentistry rated 4.8 on Google: check-ups, fillings, crowns, whitening and more. Call 057 388 3333.",
+  tagline: "Your dental practice in Riebeeckstad.",
+  description: "Dubbelman Dental, 81 Craib Avenue, Riebeeckstad, Welkom. See what a visit is like, read about the treatments in plain words and request an appointment. Call 057 388 3333.",
   url: "https://dubbelman.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
   street: "81 Craib Avenue",
@@ -48,10 +48,10 @@ export const SITE = {
     {days: "Sat", closed: true},
     {days: "Sun", closed: true},
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
   dentist: {
     name: "Dr Dubbelman", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
 };
@@ -61,17 +61,19 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "The practice", href: "/practice" },
-  { label: "Treatments A–Z", href: "/a-z" },
-  { label: "Visit Craib Ave", href: "/visit" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "A check-up in pictures", href: "/practice#essay" },
-  { label: "Write us a line", href: "/visit#book" },
-  { label: "Hours and map", href: "/visit#find-us" },
+  { label: "A check-up in pictures", href: "/about#essay" },
+  { label: "Hours and map", href: "/#find-us" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 

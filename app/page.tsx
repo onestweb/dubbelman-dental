@@ -15,6 +15,7 @@ import Envelope from "@/components/visit/Envelope";
 import LetterForm from "@/components/visit/LetterForm";
 import LettersPage from "@/components/visit/LettersPage";
 import { HOME_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero />
       <Practice />
       <Services />
+      <BeforeAfter />
       <Dentist />
       <Why />
       <FirstVisit />

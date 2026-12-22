@@ -5,14 +5,15 @@
    ------------------------------------------------------------------
    <BeforeAfter />  id="before-after"
 
-   A round lens slides over the teeth and shows the after picture
-   inside it, like the overlap of the two circles in the mark. The four
-   treatments sit below as words in one sentence. Drawn illustrations,
-   not patients (lib/samples.ts).
+   One wide picture with a divider to drag. The four treatments sit
+   below as words in one sentence. Real cases from
+   published dental articles, not patients of this practice
+   (lib/samples.ts).
    ================================================================== */
 
 import { useState } from "react";
 import Compare from "@/components/ui/compare/Compare";
+import Credit from "@/components/ui/compare/Credit";
 import { CASES } from "@/lib/samples";
 
 export default function BeforeAfter({ start = 0 }: { start?: number }) {
@@ -24,7 +25,7 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
         <h2 id="ba-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-normal tracking-[-0.03em]">
           Before, and <em>after</em>
         </h2>
-        <Compare key={CASES[on].id} item={CASES[on]} reveal="lens" rest={62} className="mt-12 aspect-[4/3] rounded-[2rem] sm:aspect-[2/1]" tag="!hidden" sizes="100vw" />
+        <Compare key={CASES[on].id} item={CASES[on]} className="mt-12 aspect-[4/3] rounded-[2rem] sm:aspect-[2/1]" sizes="100vw" />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <ul className="flex flex-wrap gap-x-7 gap-y-1">
             {CASES.map((c, i) => (
@@ -36,8 +37,8 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
             ))}
           </ul>
           <div>
-            <p className="text-[18px] leading-[1.55]">{CASES[on].text} Slide the lens to see the after.</p>
-            <p className="mt-2 text-[14px] text-muted">Sample illustration, not a patient.</p>
+            <p className="text-[18px] leading-[1.55]">{CASES[on].text}</p>
+            <Credit item={CASES[on]} className="mt-2 text-muted" />
           </div>
         </div>
       </div>
